@@ -1,0 +1,203 @@
+.header {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+}
+
+.heading {
+  display: grid;
+  justify-items: start;
+}
+
+.canting {
+  margin-top: var(--space-4);
+}
+
+.subtitle {
+  max-width: 42ch;
+  color: var(--text-secondary);
+  font-size: var(--type-lead);
+  line-height: var(--leading-lead);
+}
+
+@media (min-width: 768px) {
+  .header {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-5);
+    align-items: end;
+    margin-bottom: var(--space-8);
+  }
+
+  .heading {
+    grid-column: 1 / span 6;
+  }
+
+  .subtitle {
+    grid-column: 8 / span 5;
+    max-width: 38ch;
+  }
+}
+
+/* Mobile: satu kolom, urutan 3, 7, 11. */
+.grid,
+.stack,
+.diptych {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.grid {
+  row-gap: var(--space-7);
+}
+
+.stack {
+  row-gap: var(--space-7);
+}
+
+.diptych {
+  row-gap: var(--space-4);
+}
+
+/* Tablet: grid 8 kolom. Kamar 3 selebar penuh, Kamar 7 dan 11 berdampingan. */
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .feature,
+  .stack {
+    grid-column: 1 / -1;
+  }
+
+  .stack {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .stack > .card {
+    grid-column: span 4;
+  }
+
+  .diptych {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+}
+
+/* Desktop: grid 12 kolom. Kamar 3 di 7 kolom, Kamar 7 dan 11 bertumpuk di 5 kolom. */
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-5);
+    row-gap: var(--space-6);
+  }
+
+  .feature {
+    grid-column: 1 / span 7;
+  }
+
+  .stack {
+    grid-column: 8 / span 5;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-6);
+  }
+
+  .stack > .card {
+    grid-column: auto;
+  }
+
+  .diptych {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-4);
+  }
+}
+
+.card {
+  min-width: 0;
+}
+
+.body {
+  padding-top: var(--space-5);
+}
+
+.name {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: 400;
+  line-height: var(--leading-h3);
+  letter-spacing: 0;
+}
+
+.number {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--type-small);
+  font-weight: 400;
+  line-height: var(--leading-small);
+  letter-spacing: 0;
+}
+
+.meta {
+  margin-top: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+
+.description {
+  margin-top: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--type-body);
+  line-height: 1.65;
+}
+
+.price {
+  margin-top: var(--space-5);
+}
+
+.amount {
+  display: block;
+  color: var(--text-primary);
+  font-size: var(--type-body);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.priceNote {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  color: var(--text-primary);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.link {
+  margin-top: var(--space-3);
+  font-weight: 500;
+}

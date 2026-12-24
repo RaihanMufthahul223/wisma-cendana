@@ -1,0 +1,298 @@
+.header {
+  margin-bottom: var(--space-7);
+}
+
+.heading {
+  display: grid;
+  justify-items: start;
+}
+
+.canting {
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .header {
+    margin-bottom: var(--space-8);
+  }
+}
+
+/* Mobile-first: alamat, jarak, kontak, jam, lalu form. */
+.layout {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.info,
+.formCol,
+.hours {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .info {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+
+  .formCol {
+    grid-column: 5 / span 4;
+    grid-row: 1;
+  }
+
+  .hours {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: var(--space-7);
+  }
+
+  .hoursList {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-5);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .hoursList .pair {
+    min-height: 56px;
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-5);
+  }
+
+  .info {
+    grid-column: 1 / span 5;
+  }
+
+  .formCol {
+    grid-column: 7 / span 6;
+  }
+}
+
+.address {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--type-body);
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.addressName {
+  margin-bottom: var(--space-1);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: 400;
+  line-height: var(--leading-h3);
+  letter-spacing: 0;
+}
+
+.group {
+  margin-top: var(--space-7);
+}
+
+.groupTitle {
+  margin: 0 0 var(--space-2);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: 400;
+  line-height: var(--leading-h3);
+  letter-spacing: 0;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.distance {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.place {
+  color: var(--text-primary);
+  font-size: var(--type-body);
+  line-height: 1.45;
+}
+
+.detail {
+  color: var(--text-secondary);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(84px, auto) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-2);
+  min-height: 44px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.pairLabel {
+  color: var(--text-muted);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+
+.pairValue {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-primary);
+  font-size: var(--type-body);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: var(--space-1);
+  color: var(--text-primary);
+  font-size: var(--type-body);
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+
+.contactLink:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+/* Peta statis selebar container, dengan penanda di sisi barat jalan. */
+.map {
+  margin: var(--space-8) 0 0;
+}
+
+@media (min-width: 1024px) {
+  .map {
+    margin-top: var(--space-9);
+  }
+}
+
+.mapFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface-sunken);
+}
+
+.mapImage {
+  object-fit: cover;
+  /* Peta diturunkan saturasinya agar menyatu dengan palet kapur-tarum. */
+  filter: saturate(0.62) contrast(0.96) sepia(0.08);
+}
+
+.marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.markerDot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  box-shadow:
+    0 0 0 4px rgb(247 245 240 / 0.92),
+    0 0 0 5px rgb(36 33 28 / 0.35);
+}
+
+.markerLabel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  padding: 4px 8px;
+  color: var(--text-primary);
+  font-size: var(--type-small);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  transform: translateX(-50%);
+}
+
+.mapMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-5);
+  margin-top: var(--space-1);
+}
+
+.mapLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-primary);
+  font-size: var(--type-small);
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.mapLink:hover {
+  color: var(--accent);
+}
+
+.attribution {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: 0.01em;
+}
+
+.attribution a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+}
+
+.attribution a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}

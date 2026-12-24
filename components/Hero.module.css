@@ -1,0 +1,238 @@
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--kapur-900);
+  color: var(--kapur-50);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+}
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 100%);
+  animation: curtain var(--dur-settle) var(--ease-settled) forwards;
+}
+
+/*
+ * Gerak ambient setelah tirai terbuka: foto bernapas pelan, bukan parallax.
+ * Hanya transform pada wrapper, jadi tetap di compositor dan tidak menggeser layout.
+ */
+.drift {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0.8%, 0.4%, 0) scale(1.02);
+  animation: drift 32s var(--ease-quiet) var(--dur-settle) infinite alternate;
+}
+
+.image {
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform: scale(1.04);
+  /* Grading foto: kontras rendah, saturasi diredupkan, sesuai design.md bagian 10. */
+  filter: saturate(0.8) contrast(0.96) brightness(0.9);
+  animation: settle var(--dur-settle) var(--ease-settled) forwards;
+}
+
+/* Scrim netral: gelap di kiri untuk blok teks, tipis di kanan agar foto tetap hidup. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgb(27 25 21 / 0.62) 0%,
+      rgb(27 25 21 / 0.24) 16%,
+      rgb(27 25 21 / 0) 34%
+    ),
+    linear-gradient(
+      90deg,
+      rgb(27 25 21 / 0.88) 0%,
+      rgb(27 25 21 / 0.76) 28%,
+      rgb(27 25 21 / 0.46) 50%,
+      rgb(27 25 21 / 0.18) 76%,
+      rgb(27 25 21 / 0.1) 100%
+    );
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-top: calc(var(--nav-h) + var(--space-5));
+  padding-bottom: calc(var(--space-8) + var(--space-5));
+}
+
+@media (min-width: 640px) {
+  .content {
+    padding-bottom: calc(var(--space-11) + var(--space-4));
+  }
+}
+
+.title {
+  margin: 0;
+  color: var(--kapur-50);
+  font-family: var(--font-display);
+  font-size: var(--type-display);
+  font-weight: 300;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: initial;
+}
+
+/* Di layar sangat sempit, turunkan ukuran minimum agar H1 tetap maksimum tiga baris. */
+@media (max-width: 399px) {
+  .title {
+    font-size: clamp(2.25rem, 11.2vw, 2.75rem);
+  }
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.lineInner {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: rise var(--dur-draw) var(--ease-settled) 240ms forwards;
+}
+
+.line:nth-child(2) .lineInner {
+  animation-delay: 330ms;
+}
+
+.lead {
+  margin-top: var(--space-6);
+  max-width: 46ch;
+  color: var(--kapur-100);
+  opacity: 0;
+  animation: fadeUp 700ms var(--ease-quiet) 520ms forwards;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+  margin-top: var(--space-7);
+  opacity: 0;
+  animation: fadeUp 700ms var(--ease-quiet) 640ms forwards;
+}
+
+.hero .linkLight {
+  color: var(--kapur-50);
+}
+
+.hero .linkLight:hover {
+  color: var(--accent-on-dark);
+}
+
+.hero :global(:focus-visible) {
+  outline-color: var(--kapur-50);
+}
+
+/* Booking bar menembus tepi bawah hero sebanyak 32px (24px di mobile). */
+.bookingWrap {
+  position: relative;
+  z-index: 5;
+  margin-top: calc(var(--space-5) * -1);
+}
+
+@media (min-width: 640px) {
+  .bookingWrap {
+    margin-top: calc(var(--space-6) * -1);
+  }
+}
+
+@keyframes curtain {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0.8%, 0.4%, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(-0.8%, -0.4%, 0) scale(1.055);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*
+ * Reduced motion: hapus tirai, skala, dan translate. Elemen langsung di posisi akhir.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    clip-path: inset(0);
+    animation: none;
+  }
+
+  .image {
+    transform: none;
+    animation: none;
+  }
+
+  .drift {
+    transform: none;
+    animation: none;
+  }
+
+  .lineInner {
+    transform: none;
+    animation: none;
+  }
+
+  .lead,
+  .actions {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,128 @@
+.form {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.title {
+  color: var(--text-primary);
+}
+
+.helper {
+  max-width: 40ch;
+  color: var(--text-secondary);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.error {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--type-meta);
+  font-weight: 500;
+  line-height: var(--leading-meta);
+  letter-spacing: 0.01em;
+}
+
+/* Kontrol tanggal: garis bawah dan nilai berformat tampil di wrapper. */
+.dateControl {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 48px;
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  transition-property: border-color;
+  transition-duration: var(--dur-hover);
+  transition-timing-function: var(--ease-quiet);
+}
+
+.dateControl:hover {
+  border-bottom-color: var(--text-muted);
+}
+
+.dateControlError {
+  border-bottom-color: var(--text-primary);
+}
+
+.dateControl:focus-within {
+  border-bottom-color: var(--border-strong);
+}
+
+.dateControl:has(.dateInput:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dateInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Aturan garis bawah global tidak dipakai di sini; wrapper yang menggambar garis. */
+.dateControl .dateInput {
+  padding: 0;
+  border-bottom: 0;
+  outline: none;
+}
+
+.dateValue {
+  color: var(--text-primary);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.dateEmpty {
+  color: var(--text-muted);
+}
+
+.calendarIcon {
+  flex: none;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.form .textarea {
+  min-height: 128px;
+}
+
+@media (min-width: 640px) {
+  .dateValue {
+    font-size: var(--type-body);
+  }
+}
+
+.submit {
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .submit {
+    justify-self: start;
+    width: auto;
+  }
+}
+
+.success {
+  max-width: 40ch;
+  color: var(--text-primary);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}

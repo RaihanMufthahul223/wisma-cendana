@@ -1,0 +1,124 @@
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.inputWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.inputWrap::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--accent-on-dark);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-hover) var(--ease-quiet);
+  pointer-events: none;
+}
+
+.inputWrap:focus-within::after {
+  transform: scaleX(1);
+}
+
+.field label {
+  color: var(--text-inverse-muted);
+  font-size: var(--type-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: 0.01em;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: var(--space-3) 0;
+  color: var(--text-inverse);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(241 238 230 / 0.45);
+  border-radius: 0;
+  transition-property: border-color;
+  transition-duration: var(--dur-hover);
+  transition-timing-function: var(--ease-quiet);
+}
+
+.field input:hover {
+  border-bottom-color: var(--text-inverse-muted);
+}
+
+.field input:focus {
+  border-bottom-color: rgb(241 238 230 / 0.45);
+}
+
+.field input:focus-visible {
+  outline-offset: 4px;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding-inline: var(--space-5);
+  color: var(--text-inverse);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid rgb(241 238 230 / 0.45);
+  border-radius: var(--radius-control);
+  transition-property: color, background-color, border-color, transform;
+  transition-duration: var(--dur-hover);
+  transition-timing-function: var(--ease-quiet);
+}
+
+.submit:hover {
+  color: var(--kapur-900);
+  background: var(--text-inverse);
+  border-color: var(--text-inverse);
+}
+
+.submit:active {
+  transform: scale(0.99);
+  transition-duration: var(--dur-feedback);
+}
+
+.status {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--text-inverse);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+
+.error {
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit:active {
+    transform: none;
+  }
+}

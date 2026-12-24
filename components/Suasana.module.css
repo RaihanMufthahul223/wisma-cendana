@@ -1,0 +1,254 @@
+/* Suasana: teks 5 kolom, foto utama 6 kolom, satu kolom kosong di antaranya. */
+
+.intro {
+  display: grid;
+  row-gap: var(--space-6);
+}
+
+.copy {
+  min-width: 0;
+}
+
+.heading {
+  display: grid;
+  justify-items: start;
+}
+
+.title {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-h1);
+  font-weight: 300;
+  line-height: var(--leading-h1);
+  letter-spacing: var(--tracking-h1);
+  text-wrap: initial;
+}
+
+.titleLine {
+  display: block;
+}
+
+.canting {
+  margin-top: var(--space-4);
+}
+
+.prose {
+  margin-top: var(--space-6);
+}
+
+.prose p {
+  color: var(--text-secondary);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+
+.mainPhoto {
+  margin: 0;
+  min-width: 0;
+}
+
+.mainImage {
+  --ratio: 4 / 5;
+}
+
+@media (min-width: 640px) {
+  .intro {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 20px;
+    align-items: center;
+  }
+
+  .copy {
+    grid-column: 1 / span 4;
+  }
+
+  .mainPhoto {
+    grid-column: 5 / span 4;
+  }
+}
+
+@media (min-width: 1024px) {
+  .intro {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-5);
+  }
+
+  .copy {
+    grid-column: 1 / span 5;
+  }
+
+  .mainPhoto {
+    grid-column: 7 / span 6;
+  }
+}
+
+/* Tiga fakta: baris berlabel di mobile, tiga kolom berderet di tablet ke atas. */
+
+.facts {
+  margin: var(--space-8) 0 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-4);
+  min-height: 72px;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.fact:last-child {
+  border-bottom: 0;
+}
+
+.factValue {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.factAccent {
+  color: var(--accent);
+}
+
+.factLabel {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+
+@media (min-width: 768px) {
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-5);
+    margin-top: var(--space-9);
+  }
+
+  .fact {
+    display: block;
+    min-height: 0;
+    padding: var(--space-5) 0 0;
+    border-bottom: 0;
+  }
+
+  .factValue {
+    display: block;
+    font-size: clamp(2.5rem, 3.6vw, 3.25rem);
+  }
+
+  .factLabel {
+    margin-top: var(--space-3);
+    max-width: 26ch;
+  }
+}
+
+/* Strip tiga foto detail: spasi 3/5/4 kolom, bidang bawah sejajar. */
+
+.strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--space-6);
+  margin: var(--space-7) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail {
+  min-width: 0;
+}
+
+.detailFigure {
+  display: grid;
+  margin: 0;
+}
+
+.photoDoor {
+  --ratio: 4 / 5;
+}
+
+.photoWall {
+  --ratio: 4 / 3;
+}
+
+.photoTrees {
+  --ratio: 4 / 3;
+}
+
+.caption {
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+
+@media (min-width: 640px) {
+  .strip {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: var(--space-7);
+    align-items: end;
+    margin-top: var(--space-8);
+  }
+
+  .detail:nth-child(1) {
+    grid-column: 1 / span 3;
+  }
+
+  .detail:nth-child(2) {
+    grid-column: 4 / span 5;
+  }
+
+  .detail:nth-child(3) {
+    grid-column: 1 / span 5;
+  }
+
+  .photoWall {
+    --ratio: 5 / 4;
+  }
+
+  /* Dua baris caption supaya bidang bawah foto sejajar. */
+  .caption {
+    min-height: 3.1em;
+    max-width: 26ch;
+  }
+}
+
+@media (min-width: 1024px) {
+  .strip {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-5);
+  }
+
+  .detail:nth-child(1) {
+    grid-column: 1 / span 3;
+  }
+
+  .detail:nth-child(2) {
+    grid-column: 4 / span 5;
+  }
+
+  .detail:nth-child(3) {
+    grid-column: 9 / span 4;
+  }
+
+  .photoTrees {
+    --ratio: 1 / 1;
+  }
+}
+
+.more {
+  margin-top: var(--space-7);
+  max-width: none;
+}
+
+.moreLink {
+  font-weight: 500;
+}

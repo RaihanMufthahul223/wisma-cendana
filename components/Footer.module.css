@@ -1,0 +1,223 @@
+.footer {
+  padding-block: var(--space-8) var(--space-6);
+  color: var(--text-inverse);
+  background: var(--surface-inverse);
+  border-top: 1px solid var(--accent-on-dark);
+}
+
+@media (min-width: 640px) {
+  .footer {
+    padding-block: var(--space-9) var(--space-7);
+  }
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.identity {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.wordmark {
+  max-width: none;
+  margin: 0;
+  color: var(--text-inverse);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.tagline {
+  max-width: 28ch;
+  margin: 0;
+  color: var(--text-inverse-muted);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+
+.col {
+  min-width: 0;
+}
+
+.colTitle {
+  margin: 0 0 var(--space-3);
+  color: var(--text-inverse);
+  font-family: var(--font-sans);
+  font-size: var(--type-small);
+  font-weight: 500;
+  line-height: var(--leading-small);
+  letter-spacing: 0;
+}
+
+.links {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-inverse-muted);
+  font-size: var(--type-small);
+  line-height: 1.4;
+  text-decoration: none;
+  transition-property: color;
+  transition-duration: var(--dur-hover);
+  transition-timing-function: var(--ease-quiet);
+}
+
+.links a:hover {
+  color: var(--accent-on-dark);
+}
+
+.letterText {
+  max-width: 36ch;
+  margin: 0 0 var(--space-4);
+  color: var(--text-inverse-muted);
+  font-size: var(--type-small);
+  line-height: var(--leading-small);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    row-gap: var(--space-7);
+  }
+
+  .identity {
+    grid-column: 1 / -1;
+  }
+
+  .letter {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-5);
+    row-gap: 0;
+  }
+
+  .identity {
+    grid-column: 1 / span 3;
+  }
+
+  .navCol {
+    grid-column: 4 / span 2;
+  }
+
+  .contactCol {
+    grid-column: 6 / span 3;
+  }
+
+  .letter {
+    grid-column: 9 / span 4;
+  }
+}
+
+.legal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--space-4);
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-inverse);
+}
+
+.copyright {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  color: var(--text-inverse-muted);
+  font-size: var(--type-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: 0.01em;
+}
+
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  gap: 0 var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legalLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-inverse-muted);
+  font-size: var(--type-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-decoration-color: rgb(241 238 230 / 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.legalLinks a:hover {
+  color: var(--accent-on-dark);
+  text-decoration-color: currentColor;
+}
+
+.lang {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--text-inverse-muted);
+  font-size: var(--type-meta);
+  line-height: var(--leading-meta);
+  letter-spacing: 0.01em;
+}
+
+.langActive {
+  color: var(--text-inverse);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.langSep {
+  opacity: 0.5;
+}
+
+.langOff {
+  opacity: 0.62;
+}
+
+@media (min-width: 768px) {
+  .legal {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .legalLinks {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    margin-left: var(--space-5);
+  }
+
+  .lang {
+    grid-column: 3;
+  }
+}

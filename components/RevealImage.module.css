@@ -1,0 +1,39 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio, 4 / 3);
+  background: var(--kapur-200);
+  clip-path: inset(0 14% 0 0);
+  transition: clip-path var(--dur-reveal) var(--ease-settled);
+}
+
+.revealed {
+  clip-path: inset(0);
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+  /* Grading ringan agar foto kamar senada dengan foto hero: saturasi diredupkan. */
+  filter: saturate(0.86) contrast(0.97);
+  transition: transform 600ms var(--ease-quiet);
+}
+
+.zoom:hover .image {
+  transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    clip-path: inset(0);
+    transition: none;
+  }
+
+  .image {
+    transition: none;
+  }
+
+  .zoom:hover .image {
+    transform: none;
+  }
+}
